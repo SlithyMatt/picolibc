@@ -46,7 +46,7 @@
 
 /* 16 bit integer machines */
 #if defined(__Z8001__) || defined(__Z8002__) || defined(__H8500__) || defined(__W65__) \
-    || defined(__mn10200__) || defined(__AVR__) || defined(__MSP430__)
+    || defined(__mn10200__) || defined(__AVR__) || defined(__MSP430__) || defined(__R88__)
 
 #undef INT_MAX
 #undef UINT_MAX
@@ -141,6 +141,12 @@
 #define MALLOC_ALIGNMENT 8
 #define _POINTER_INT     short
 #define __BUFSIZ__       16
+#endif
+
+#if defined __R88__
+#define __BUFSIZ__ 64
+#define __SMALL_BITFIELDS
+#define _POINTER_INT int
 #endif
 
 #if defined __MSP430__

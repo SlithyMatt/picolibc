@@ -382,6 +382,12 @@ _BEGIN_STD_C
 #define _JBTYPE unsigned short
 #endif /* __m32c__ */
 
+#ifdef __R88__
+/* SP, the return address and __r8-__r15 */
+#define _JBLEN 10
+#define _JBTYPE unsigned short
+#endif
+
 #ifdef __MSP430__
 #define _JBLEN 9
 

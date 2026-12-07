@@ -527,6 +527,11 @@ warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 #endif
 #endif
 
+#ifdef __R88__
+#define __IEEE_LITTLE_ENDIAN
+#define __SMALL_BITFIELDS /* 16 Bit INT */
+#endif
+
 #ifdef __MSP430__
 #define __IEEE_LITTLE_ENDIAN
 #define __SMALL_BITFIELDS /* 16 Bit INT */
