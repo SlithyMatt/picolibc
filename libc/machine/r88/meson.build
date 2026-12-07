@@ -32,8 +32,24 @@
 # ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
 # OF THE POSSIBILITY OF SUCH DAMAGE.
 #
-srcs_machine = [
+srcs_machine_built = [
   'setjmp.S',
+]
+
+# These string functions are hand-written in the compilers' runtime
+# library, libr88rt (r88-backends: runtime/memcpy.s and the rest), which
+# both drivers link in a group with libc. Naming them here makes
+# libc/string leave its own out, so that programs get those.
+srcs_machine = srcs_machine_built + [
+  'memcpy.S',
+  'memmove.S',
+  'memset.S',
+  'strlen.S',
+  'memcmp.S',
+  'strcmp.S',
+  'strncmp.S',
+  'strcpy.S',
+  'strchr.S',
 ]
 
 foreach params : targets
@@ -42,7 +58,7 @@ foreach params : targets
   target_c_args = params['c_args']
   set_variable('lib_machine' + target,
 	       static_library('machine' + target,
-			      srcs_machine,
+			      srcs_machine_built,
 			      pic: false,
 			      include_directories: inc,
 			      c_args: target_c_args + c_args + arg_fnobuiltin))
